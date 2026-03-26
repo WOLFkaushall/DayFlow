@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainRootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A192F"
+    android:padding="16dp">
+
+    <!-- Deep Ocean Header -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/headerCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="#112240"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="20dp">
+
+            <ImageButton
+                android:id="@+id/btnProfile"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@drawable/circle_bg"
+                android:padding="2dp"
+                android:scaleType="centerCrop"
+                android:clipToOutline="true"
+                android:src="@drawable/ic_person" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/levelTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LEVEL 1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/levelProgress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="6dp"
+                    android:layout_marginTop="8dp"
+                    android:progressDrawable="@drawable/nebula_gradient_progress" />
+
+                <TextView
+                    android:id="@+id/xpText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="0 / 100 XP"
+                    android:textColor="#64FFDA"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/streakText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🔥 0"
+                    android:textColor="#FB923C"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/btnLeaderboard"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:src="@drawable/ic_trophy"
+                    app:tint="#64FFDA" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Helper Hint Text -->
+    <TextView
+        android:id="@+id/helperHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/headerCard"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="8dp"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:text="Long-press a tile to save your current location."
+        android:textColor="#B364FFDA"
+        android:textSize="12sp"
+        android:textStyle="italic" />
+
+    <!-- Quick-Access Pinned Tiles -->
+    <LinearLayout
+        android:id="@+id/quickAccessBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/helperHint"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHomePin"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:text="🏠 HOME"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="#112240"
+            app:cornerRadius="20dp"
+            app:strokeColor="#64FFDA"
+            app:strokeWidth="1dp"
+            android:textColor="#FFFFFF"
+            app:elevation="8dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnWorkPin"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_marginHorizontal="5dp"
+            android:layout_weight="1"
+            android:text="💼 WORK"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="#112240"
+            app:cornerRadius="20dp"
+            app:strokeColor="#64FFDA"
+            app:strokeWidth="1dp"
+            android:textColor="#FFFFFF"
+            app:elevation="8dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnFavPin"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            android:text="⭐ FAV"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            app:backgroundTint="#112240"
+            app:cornerRadius="20dp"
+            app:strokeColor="#64FFDA"
+            app:strokeWidth="1dp"
+            android:textColor="#FFFFFF"
+            app:elevation="8dp"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/questHeader"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/quickAccessBar"
+        android:layout_marginTop="32dp"
+        android:text="ACTIVE QUESTS"
+        android:textColor="#64FFDA"
+        android:letterSpacing="0.2"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/questHeader"
+        android:layout_marginTop="16dp"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp" />
+
+    <!-- Floating Action Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnSetHabit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="24dp"
+        android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="#64FFDA"
+        app:elevation="12dp"
+        app:fabSize="normal"
+        app:tint="#0A192F" />
+
+</RelativeLayout>

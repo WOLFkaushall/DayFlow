@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#0D0D0D</color> <color name="card_dark">#1A1A1A</color> <color name="accent_purple">#8B5CF6</color> <color name="text_white">#FFFFFF</color>
+    <color name="text_muted">#9CA3AF</color>
+    <color name="border_gray">#333333</color>
+    <color name="rarity_common">#4ADE80</color>
+    <color name="rarity_rare">#A855F7</color>
+    <color name="rarity_legendary">#EAB308</color>
+</resources>
